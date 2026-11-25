@@ -1,0 +1,40 @@
+services:
+  website:
+    image: language-center-website:local
+    build:
+      context: ..
+      args:
+        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:?Set site origin}
+        NEXT_PUBLIC_CENTER_PHONE: ${NEXT_PUBLIC_CENTER_PHONE:-}
+        NEXT_PUBLIC_CENTER_EMAIL: ${NEXT_PUBLIC_CENTER_EMAIL:-}
+        WEBSITE_INDEXABLE: ${WEBSITE_INDEXABLE:-false}
+    environment:
+      NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL}
+      WEBSITE_INDEXABLE: ${WEBSITE_INDEXABLE:-false}
+      WEBSITE_API_URL: ${WEBSITE_API_URL:?Set stable gateway URL}
+      WEBSITE_FORM_SECRET: ${WEBSITE_FORM_SECRET:?Set private form key}
+      WEBSITE_CLIENT_IP_HEADER: x-website-client-ip
+    restart: unless-stopped
+    expose: ["3000"]
+    logging:
+      driver: json-file
+      options: {max-size: "10m", max-file: "3"}
+  edge:
+    image: caddy:2
+    environment:
+      WEBSITE_HOST: ${WEBSITE_HOST:?Set website hostname}
+    ports: ["80:80", "443:443", "443:443/udp"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - tls_data:/data
+      - tls_config:/config
+    depends_on:
+      website:
+        condition: service_healthy
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options: {max-size: "10m", max-file: "3"}
+volumes:
+  tls_data:
+  tls_config:

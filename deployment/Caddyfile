@@ -1,0 +1,11 @@
+{$WEBSITE_HOST} {
+  encode zstd gzip
+  header Strict-Transport-Security "max-age=31536000"
+  @submission path /api/consultations
+  request_body @submission {
+    max_size 8KB
+  }
+  reverse_proxy website:3000 {
+    header_up X-Website-Client-IP {remote_host}
+  }
+}
