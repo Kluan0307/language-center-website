@@ -50,8 +50,8 @@ export function ConsultationForm({ programs, branches, initial, initialNote = ""
   const [program, setProgram] = useState(initial.program), [branch, setBranch] = useState(initial.branch);
   const [selectedCourse, setCourse] = useState(initial.course), [selectedClass, setSchoolClass] = useState(initial.schoolClass);
   const [revision, setRevision] = useState(0), [busy, setBusy] = useState(false), [error, setError] = useState(""), [success, setSuccess] = useState(false);
-  const courses = useOptions(new URLSearchParams({ kind: "COURSE", program, branch }).toString(), Boolean(program && branch), revision);
-  const course = program && branch && (courses.loading || courses.items.some(c => c.slug === selectedCourse)) ? selectedCourse : "";
+  const courses = useOptions(new URLSearchParams({ kind: "COURSE", program, branch }).toString(), Boolean(program), revision);
+  const course = program && (courses.loading || courses.items.some(c => c.slug === selectedCourse)) ? selectedCourse : "";
   const classes = useOptions(new URLSearchParams({ kind: "CLASS", course, branch }).toString(), Boolean(course && branch), revision);
   const schoolClass = course && branch && (classes.loading || classes.items.some(c => c.slug === selectedClass)) ? selectedClass : "";
   const formRoot = useRef<HTMLFormElement>(null);
@@ -99,9 +99,9 @@ export function ConsultationForm({ programs, branches, initial, initialNote = ""
         <label className="fullWidth">Email <span className="optional">(không bắt buộc)</span><input name="email" type="email" maxLength={150} autoComplete="email" placeholder="Địa chỉ email của bạn" /></label>
       </div></fieldset>
       <fieldset className="formSection"><legend>Nhu cầu học tập</legend><div className="formGrid">
-        <label>Chi nhánh mong muốn *<select name="branch" required value={branch} onChange={e => { setBranch(e.target.value); setCourse(""); setSchoolClass(""); }}><option value="">Chọn chi nhánh</option>{branches.map(b => <option value={b.slug} key={b.slug}>{b.name}</option>)}</select></label>
+        <label>Chi nhánh mong muốn *<select name="branch" required value={branch} onChange={e => { setBranch(e.target.value); setSchoolClass(""); }}><option value="">Chọn chi nhánh</option>{branches.map(b => <option value={b.slug} key={b.slug}>{b.name}</option>)}</select></label>
         <label>Chương trình quan tâm<select name="program" value={program} onChange={e => { setProgram(e.target.value); setCourse(""); setSchoolClass(""); }}><option value="">Tôi cần được tư vấn thêm</option>{programs.map(p => <option key={p.slug} value={p.slug}>{p.name}</option>)}</select></label>
-        <label>Khóa học<select name="course" value={course} disabled={!program || !branch || courses.loading} onChange={e => { setCourse(e.target.value); setSchoolClass(""); }} aria-describedby="course-help"><option value="">{courses.loading ? "Đang tải khóa học…" : "Nhờ trung tâm tư vấn khóa phù hợp"}</option>{courses.loading && course && <option value={course}>Đang tải lựa chọn của bạn…</option>}{courses.items.map(c => <option key={c.slug} value={c.slug}>{c.name}</option>)}</select><span id="course-help" className="optional">Chọn chương trình và chi nhánh để xem khóa học.</span></label>
+        <label>Khóa học<select name="course" value={course} disabled={!program || courses.loading} onChange={e => { setCourse(e.target.value); setSchoolClass(""); }} aria-describedby="course-help"><option value="">{courses.loading ? "Đang tải khóa học…" : "Nhờ trung tâm tư vấn khóa phù hợp"}</option>{courses.loading && course && <option value={course}>Đang tải lựa chọn của bạn…</option>}{courses.items.map(c => <option key={c.slug} value={c.slug}>{c.name}</option>)}</select><span id="course-help" className="optional">Có thể chọn khóa trước; chi nhánh sẽ lọc các khóa và lớp phù hợp.</span></label>
         <label>Lớp học<select name="schoolClass" value={schoolClass} disabled={!course || classes.loading} onChange={e => setSchoolClass(e.target.value)}><option value="">{classes.loading ? "Đang tải lớp học…" : "Tư vấn lịch học phù hợp"}</option>{classes.loading && schoolClass && <option value={schoolClass}>Đang tải lựa chọn của bạn…</option>}{classes.items.map(c => <option key={c.slug} value={c.slug}>{c.name}</option>)}</select></label>
         <label className="fullWidth">Bạn mong muốn điều gì? <span className="optional">(không bắt buộc)</span><textarea name="note" defaultValue={initialNote} rows={3} maxLength={1000} placeholder="Mục tiêu học tập, thời gian thuận tiện hoặc điều bạn muốn hỏi…" /></label>
       </div></fieldset>
