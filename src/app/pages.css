@@ -1,5 +1,6 @@
 /* Page layouts: single owner for catalog, detail and consultation components. */
-.pageHero { max-width: 850px; padding-block: 24px; }
+.pageHero { max-width: 54rem; padding-block: clamp(1.75rem, 5vw, 3.75rem) clamp(1.5rem, 3vw, 2.5rem); }
+.pageHero.compactHero { padding-block: clamp(1.25rem, 2.5vw, 1.75rem) 1.25rem; }
 .pageHero h1 { font-size: clamp(1.875rem,3.1vw,2.75rem); line-height: 1.25; letter-spacing: -.03em; font-weight: 600; margin: 12px 0 16px; overflow-wrap: anywhere; text-wrap: balance; }
 .pageHero h1 em { font-style: normal; color: var(--blue); font-weight: inherit; }
 .pageHero > p:not(.eyebrow) { font-size: 1rem; line-height: 1.8; color: var(--muted); max-width: 720px; margin-bottom: 0; }
@@ -16,13 +17,14 @@
 .advancedFilters { grid-column: 1/-1; grid-row: 2; }
 .advancedFilters > summary { display: none; cursor: pointer; font-weight: 500; font-size: .875rem; min-height: 44px; align-items: center; justify-content: space-between; gap: 12px; }
 .filtersExtra { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; }
-.resultHeading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: .9375rem; margin-block: 4px 16px; }
+.resultHeading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: .9375rem; margin-block: 4px 8px; }
+.catalogFilters { margin-bottom: 16px; }
 .resultHeading p { margin: 0; color: var(--muted); }
-.courseGrid, .teacherGrid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 24px; }
+.courseGrid, .teacherGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--grid-gap); }
 .courseCard, .teacherCard, .branchCard { display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid var(--border); border-radius: 16px; background: white; transition: border-color .15s,box-shadow .15s; }
 .courseCard:hover, .teacherCard:hover, .branchCard:hover { border-color: #bfdbfe; box-shadow: 0 8px 24px #0f172a08; }
 .courseCard > .publicImage, .teacherCard > .publicImage, .branchCard > .publicImage { border-radius: 0; aspect-ratio: 16/9; }
-.courseCardBody, .teacherCardBody, .branchCardBody { display: flex; flex-direction: column; flex: 1; min-width: 0; padding: 24px; }
+.courseCardBody, .teacherCardBody, .branchCardBody { display: flex; flex-direction: column; flex: 1; min-width: 0; padding: clamp(1rem, 2vw, 1.5rem); overflow-wrap: anywhere; }
 .cardKicker { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 6px 12px; color: var(--muted); font-size: .8125rem; line-height: 1.6; }
 .cardKicker span:last-child { color: var(--blue); font-weight: 500; }
 .courseCard h2, .teacherCard h2, .branchCard h2 { font-size: 1.375rem; line-height: 1.4; letter-spacing: -.025em; margin: 12px 0; overflow-wrap: anywhere; }
@@ -36,7 +38,7 @@
 .courseFacts dd:last-child { color: var(--navy); }
 .courseCard .textLink, .teacherCard .textLink { margin-top: 4px; font-size: .9375rem; min-height: 44px; }
 .teacherCard .textLink { margin-top: auto; }
-.teacherInitials { height: 120px; display: grid; place-items: center; background: #eff6ff; color: var(--blue); font-size: 2rem; font-weight: 600; }
+.teacherInitials { aspect-ratio: 4 / 3; display: grid; place-items: center; background: #eff6ff; color: var(--blue); font-size: 2rem; font-weight: 600; }
 .teacherCard .qualification { border-top: 1px solid var(--border); padding-top: 16px; color: var(--navy); font-size: .875rem; }
 .teacherCard .eyebrow { color: var(--blue); font-size: .8125rem; font-weight: 500; text-transform: none; letter-spacing: 0; }
 .branchGrid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; }
@@ -91,7 +93,7 @@
 .preserveLines { white-space: pre-line; }
 .mobileConsultBar { display: none; }
 .consultationLayout { display: grid; grid-template-columns: minmax(0,1fr) 320px; align-items: start; gap: 32px; padding-bottom: 48px; }
-.consultationForm { min-width: 0; padding: 32px; border: 1px solid var(--border); border-radius: 16px; background: white; }
+.consultationForm { min-width: 0; padding: var(--panel-padding); border: 1px solid var(--border); border-radius: var(--radius); background: white; }
 .formIntro { margin-bottom: 28px; }
 .formIntro h2 { font-size: 1.5rem; line-height: 1.4; letter-spacing: -.025em; margin: 12px 0; }
 .formIntro p:last-child { font-size: .875rem; color: var(--muted); }
@@ -106,7 +108,7 @@
 .consultationForm textarea { resize: vertical; }
 .consultationForm input:disabled, .consultationForm select:disabled { background-color: var(--cream); color: var(--muted); cursor: not-allowed; }
 .consultationForm label.consent { display: flex; flex-direction: row; gap: 12px; align-items: flex-start; font-size: .875rem; font-weight: 400; line-height: 1.8; margin: 24px 0; }
-.consent input { display: block; position: static; flex: 0 0 20px; width: 20px; height: 20px; margin: 3px 0 0; accent-color: var(--blue); }
+.consent input { display: block; position: static; flex: 0 0 20px; width: 20px; height: 20px; min-height: 0; padding: 0; margin: 3px 0 0; accent-color: var(--blue); }
 .consent > span { flex: 1; min-width: 0; }
 .consent a { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
 .submitButton { width: 100%; justify-content: center; }
@@ -153,8 +155,7 @@
   .branchGrid { grid-template-columns: 1fr; }
 }
 @media (max-width: 600px) {
-  .pageHero { padding-block: 24px; }
-  .pageHero h1 { font-size: 1.875rem; }
+  .pageHero h1 { font-size: clamp(1.75rem, 5.2vw, 2rem); }
   .catalogFilters { grid-template-columns: minmax(0,1fr); padding: 20px; gap: 16px; }
   .advancedFilters { grid-row: auto; }
   .advancedFilters > summary { display: flex; }

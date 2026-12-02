@@ -1,7 +1,7 @@
 /* Single owner for site width and navigation; legacy header rules were removed. */
 .shell { width: calc(100% - var(--page-gutter) * 2); max-width: var(--container-width); margin-inline: auto; }
 .header { position: sticky; top: 0; z-index: 30; background: #fffffff7; border-bottom: 1px solid var(--border); }
-.headerInner { height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.headerInner { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: clamp(.5rem, 2vw, 1.5rem); }
 .brand { display: flex; align-items: center; gap: 10px; flex-shrink: 0; font-size: 15px; line-height: 1.25; font-weight: 500; }
 .brand strong { font-weight: 700; }
 .brandLogo { display: block; flex-shrink: 0; border-radius: 10px; }
@@ -10,8 +10,10 @@
 .headerUtility a { display: inline-flex; align-items: center; min-height: 44px; }
 .headerUtility a:hover { color: var(--blue); }
 .headerCta { white-space: nowrap; }
-.catalogNav { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 8px; font-size: 14px; font-weight: 500; }
+.catalogNav { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); align-items: stretch; gap: 8px; padding-block: 4px 8px; font-size: .875rem; font-weight: 500; }
+.catalogNav > .navDropdown { display: grid; }
 .catalogNav > a, .navDropdown > summary { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; min-height: 44px; border: 1px solid transparent; border-radius: 10px; color: var(--navy); white-space: nowrap; }
+.catalogNav > a, .catalogNav > .navDropdown > summary { justify-content: center; text-align: center; white-space: normal; font-weight: 500; }
 .catalogNav > a:hover, .catalogNav > a[aria-current], .navDropdown[open] > summary, .navDropdown[data-active] > summary { background: #eff6ff; color: var(--blue); }
 .navDropdown { position: relative; }
 .navDropdown > summary { list-style: none; cursor: pointer; }
@@ -37,8 +39,10 @@
   .headerCta { margin-left: auto; }
 }
 @media (max-width: 600px) {
-  .headerCta { display: none; }
-  .menuButton { margin-left: auto; }
+  .headerCta.small { min-height: 44px; padding: 8px 10px; font-size: .875rem; }
+  .menuButton { width: 44px; padding: 0; flex-shrink: 0; }
+  .menuButton { font-size: 0; gap: 0; }
+  .menuButton { margin-left: 0; }
   .brandLogo { width: 42px; height: 42px; }
   .brand { font-size: 14px; }
 }

@@ -112,9 +112,9 @@ img {
 .sectionHeading {
   display: flex;
   justify-content: space-between;
-  gap: 40px;
-  align-items: flex-end;
-  margin-bottom: 34px;
+  gap: var(--grid-gap);
+  align-items: end;
+  margin-bottom: clamp(1.25rem, 3vw, 2rem);
 }
 .sectionHeading h2, h2 {
   font-size: var(--text-heading);
@@ -132,8 +132,8 @@ img {
 }
 .programGrid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--grid-gap);
 }
 .programCard {
   padding: 24px;
@@ -155,7 +155,7 @@ img {
   margin: 12px 0;
 }
 .programCard p:not(.eyebrow) {
-  font-size: 14px;
+  font-size: 1rem;
   line-height: 1.8;
   color: var(--muted);
 }
